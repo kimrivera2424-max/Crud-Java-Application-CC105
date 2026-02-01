@@ -1,0 +1,107 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class MealOrderingCRUD {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<String> menuItems = new ArrayList<>();
+        ArrayList<Integer> prices = new ArrayList<>();
+
+        menuItems.add("Burger"); prices.add(40);
+        menuItems.add("Pizza"); prices.add(120);
+        menuItems.add("Pasta"); prices.add(80);
+        menuItems.add("Salad"); prices.add(25);
+        menuItems.add("Coke"); prices.add(15);
+        
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n--- Meal Ordering System ---");
+            System.out.println("1. View Menu");
+            System.out.println("2. Add Menu Item");
+            System.out.println("3. Update Menu Item");
+            System.out.println("4. Delete Menu Item");
+            System.out.println("5. Place Order");
+            System.out.println("0. Exit");
+            System.out.print("Choose an option: ");
+            int option = sc.nextInt();
+            sc.nextLine(); 
+
+            switch (option) {
+                case 1: 
+                    System.out.println("\nMenu:");
+                    for (int i = 0; i < menuItems.size(); i++) {
+                        System.out.println((i + 1) + ". " + menuItems.get(i) + " - $" + prices.get(i));
+                    }
+                    break;
+
+                case 2: 
+                    System.out.print("Enter new item name: ");
+                    String newItem = sc.nextLine();
+                    System.out.print("Enter price: ");
+                    int newPrice = sc.nextInt();
+                    sc.nextLine();
+                    menuItems.add(newItem);
+                    prices.add(newPrice);
+                    System.out.println("Item added!");
+                    break;
+
+                case 3: 
+                    System.out.print("Enter item number to update: ");
+                    int updateIndex = sc.nextInt() - 1;
+                    sc.nextLine();
+                    if (updateIndex >= 0 && updateIndex < menuItems.size()) {
+                        System.out.print("Enter new name: ");
+                        String updatedName = sc.nextLine();
+                        System.out.print("Enter new price: ");
+                        int updatedPrice = sc.nextInt();
+                        sc.nextLine();
+                        menuItems.set(updateIndex, updatedName);
+                        prices.set(updateIndex, updatedPrice);
+                        System.out.println("Item updated!");
+                    } else {
+                        System.out.println("Invalid item number!");
+                    }
+                    break;
+
+                case 4: 
+                    System.out.print("Enter item number to delete: ");
+                    int deleteIndex = sc.nextInt() - 1;
+                    sc.nextLine();
+                    if (deleteIndex >= 0 && deleteIndex < menuItems.size()) {
+                        menuItems.remove(deleteIndex);
+                        prices.remove(deleteIndex);
+                        System.out.println("Item deleted!");
+                    } else {
+                        System.out.println("Invalid item number!");
+                    }
+                    break;
+
+                case 5: 
+                    System.out.print("Enter item number to order: ");
+                    int orderIndex = sc.nextInt() - 1;
+                    System.out.print("Enter quantity: ");
+                    int quantity = sc.nextInt();
+                    if (orderIndex >= 0 && orderIndex < menuItems.size()) {
+                        int total = prices.get(orderIndex) * quantity;
+                        System.out.println(quantity + " x " + menuItems.get(orderIndex) + " = $" + total);
+                        System.out.println("Order placed!");
+                    } else {
+                        System.out.println("Invalid item number!");
+                    }
+                    break;
+
+                case 0:
+                    running = false;
+                    System.out.println("Exiting system. Goodbye!");
+                    break;
+
+                default:
+                    System.out.println("Invalid option!");
+            }
+        }
+
+        sc.close();
+    }
+}
